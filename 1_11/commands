@@ -1,0 +1,4 @@
+# Build the image in this directory and tag it "spring-example"
+docker build -t spring-example .
+# Run it, publishing port 8080; open http://localhost:8080 and press the button to see "Success"
+docker run -p 8080:8080 spring-example

@@ -1,0 +1,4 @@
+# Build the image from the Dockerfile in this directory and tag it "web-server"
+docker build -t web-server .
+# Run it; the web service starts without extra arguments
+docker run web-server

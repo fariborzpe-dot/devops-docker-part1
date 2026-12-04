@@ -1,0 +1,2 @@
+# Bind-mount ./service.log (an existing file in this directory) onto the file the app writes every two seconds
+docker run -d -v "$(pwd)/service.log:/usr/src/app/text.log" devopsdockeruh/simple-web-service

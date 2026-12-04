@@ -1,1 +1,28 @@
-# use here COPY 1_12 .
+# Exercise 1.14: frontend (same as 1.12, built from the parent directory)
+FROM ubuntu:24.04
+
+# Node.js 16 is installed from the official nodejs.org binary archive. (The NodeSource
+# setup script from the README no longer works on Ubuntu 24.04: apt picks Ubuntu's own
+# Node 18 package, which has no npm.) The archive matching the CPU is chosen, so this
+# also works on Apple Silicon Macs (arm64).
+ARG NODE_VERSION=16.20.2
+RUN apt-get update && apt-get install -y curl ca-certificates xz-utils \
+    && ARCH=$(dpkg --print-architecture | sed 's/amd64/x64/') \
+    && curl -fsSL https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-${ARCH}.tar.xz \
+       | tar -xJ -C /usr/local --strip-components=1 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /usr/src/app
+
+# The build context is the repository root, so copy the 1_12 project from there.
+COPY 1_12 .
+
+# The browser (not the frontend container) calls the backend, so the URL must be the
+# backend as the BROWSER sees it: host port 8080. React bakes REACT_APP_* values in at
+# build time, so this ENV must come before "npm run build".
+ENV REACT_APP_BACKEND_URL=http://localhost:8080
+
+RUN npm install && npm run build && npm install -g serve
+
+EXPOSE 5001
+CMD ["serve", "-s", "-l", "5001", "build"]

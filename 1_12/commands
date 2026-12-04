@@ -1,0 +1,4 @@
+# Build the image in this directory and tag it "example-frontend"
+docker build -t example-frontend .
+# Run it with container port 5001 published on host port 5001; open http://localhost:5001
+docker run -p 5001:5001 example-frontend

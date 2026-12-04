@@ -1,0 +1,4 @@
+# Build the image in this directory and tag it "example-backend"
+docker build -t example-backend .
+# Run it with port 8080 published; http://localhost:8080/ping answers "pong"
+docker run -p 8080:8080 example-backend

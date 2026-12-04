@@ -1,1 +1,17 @@
-# use here COPY 1_13 .
+# Exercise 1.14: backend (same as 1.13, built from the parent directory)
+FROM golang:1.16
+
+WORKDIR /usr/src/app
+
+# The build context is the repository root, so copy the 1_13 project from there.
+COPY 1_13 .
+
+RUN go build
+
+ENV PORT=8080
+# CORS: allow requests coming from the frontend page, which the browser loads from
+# http://localhost:5001.
+ENV REQUEST_ORIGIN=http://localhost:5001
+
+EXPOSE 8080
+CMD ["./server"]

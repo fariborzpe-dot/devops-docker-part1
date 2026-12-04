@@ -1,0 +1,2 @@
+# Publish container port 8080 on host port 8080, using the web-server image built in exercise 1.8
+docker run -d -p 8080:8080 web-server
